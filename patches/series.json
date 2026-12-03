@@ -23,6 +23,14 @@
     "summary": "A810 / A829 / A845 / A850 KGSL chip IDs, A810 / A829 disable_gmem, plus the A825 entry"
   },
   {
+    "file": "scripts/a845_own_device_entry.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Adreno 845 keeps its own device entry with the 12 MB GMEM KGSL reports, instead of reusing the 3-slice A840 entry"
+  },
+  {
     "file": "scripts/apply_a8xx_cat4_rpt.py",
     "targets": [
       "android",
