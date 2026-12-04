@@ -141,7 +141,7 @@ tu_display_buffer_alloc(const struct tu_image *image, uint64_t size,
        image->vk.samples != VK_SAMPLE_COUNT_1_BIT ||
        !(image->vk.usage & (VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
                             VK_IMAGE_USAGE_STORAGE_BIT)) ||
-       (!compressed && !linear) || layout->cpp != 4 || size < layout->size)
+       (compressed || !linear)  /* A845: UBMC display buffers arrive corrupted; export linear only */ || layout->cpp != 4 || size < layout->size)
       return -1;
 
    struct tu_display_buffer_request request = {
